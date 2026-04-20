@@ -181,6 +181,12 @@ extension BonsplitConfiguration {
         /// Tooltip text for the tab bar's right-side action buttons
         public var splitButtonTooltips: SplitButtonTooltips
 
+        /// When true, the per-pane horizontal tab bar is suppressed entirely.
+        /// Intended for hosts that render their own out-of-pane tab UI (e.g. a
+        /// sidebar-style vertical tab column) while still using Bonsplit for
+        /// split management.
+        public var hidesTabBar: Bool
+
         // MARK: - Animations
 
         /// Duration of animations
@@ -227,6 +233,7 @@ extension BonsplitConfiguration {
             splitButtonsOnHover: Bool = false,
             tabBarLeadingInset: CGFloat = 0,
             splitButtonTooltips: SplitButtonTooltips = .default,
+            hidesTabBar: Bool = false,
             animationDuration: Double = 0.15,
             enableAnimations: Bool = true,
             chromeColors: ChromeColors = .init()
@@ -242,6 +249,7 @@ extension BonsplitConfiguration {
             self.splitButtonsOnHover = splitButtonsOnHover
             self.tabBarLeadingInset = tabBarLeadingInset
             self.splitButtonTooltips = splitButtonTooltips
+            self.hidesTabBar = hidesTabBar
             self.animationDuration = animationDuration
             self.enableAnimations = enableAnimations
             self.chromeColors = chromeColors
